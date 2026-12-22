@@ -7,8 +7,8 @@ All notable updates to the **Scora v1.0.0** release are documented here.
 This major refresh replaces the original separate Portuguese/English executables from March 2026 with **unified multilingual packages** containing all **8 languages**, **8 complete PDF manuals**, license notices, and extensive scientific, stability, and performance improvements.
 
 ### Packaging & Distribution
-- **Windows Installer (`Scora_v1.0.0_Setup.exe`, 253.0 MB):** Inno Setup installer (`--onedir` layout) in 7 wizard languages (incl. Italian) that launches in seconds, requires no administrator rights by default, displays/bundles `LICENSE` and `THIRD_PARTY_NOTICES.md`, and eliminates portable temp-directory warnings.
-- **Portable One-File (`Scora_v1.0.0_Portable.exe`, 356.0 MB):** Updated standalone executable containing all 8 languages, all 8 PDF manuals, `LICENSE`, and `THIRD_PARTY_NOTICES.md` in one file.
+- **Windows Installer (`Scora_v1.0.0_Setup.exe`, 253.1 MB):** Inno Setup installer (`--onedir` layout) in 7 wizard languages (incl. Italian) that launches in seconds, requires no administrator rights by default, displays/bundles `LICENSE` and `THIRD_PARTY_NOTICES.md`, and eliminates portable temp-directory warnings.
+- **Portable One-File (`Scora_v1.0.0_Portable.exe`, 356.1 MB):** Updated standalone executable containing all 8 languages, all 8 PDF manuals, `LICENSE`, and `THIRD_PARTY_NOTICES.md` in one file.
 - **Clean dependency footprint:** Explicitly excluded the unused `plyfile` (GPL-3.0-or-later) package from both builds.
 - **Direct PDF Manuals & Checksums:** All 8 user manuals (`pt_BR`, `en`, `es`, `fr`, `de`, `it`, `ja`, `zh_CN`) and `SHA256SUMS.txt` are published directly as release assets.
 
@@ -22,6 +22,9 @@ This major refresh replaces the original separate Portuguese/English executables
 - **Lipinski & SA Score:** Computed directly from molecular structure even when individual descriptor columns are unchecked; guarded 3D volume calculation when no conformer is present.
 - **Butina clustering:** Switched to **in-place RMSD** (no artificial alignment prior to clustering) with symmetry handling and exact `mol_index` tracking for both single-pose and multi-pose files.
 - **Reference exclusion in Z-Score:** Excluded the co-crystallized reference ligand from dataset-level Z-Score normalization to avoid bias.
+- **Reference-first workbook ordering:** Co-crystallized Reference ligand now consistently appears first across `Best Poses`, `Clusters & Pharmacophores`, `Final Ranking (MPO)` (radar plots and normalized data table kept aligned), `Hotspots (<engine>)` (before A–Z ligands and `All Ligands`), and `R-Group Analysis` ligand lists.
+- **`Ignore angles` across all 5 engines:** When checked, `ProLIF`, `ODDT`, `BINANA`, and `PandaMap` keep their native detection rules while omitting H-bond angles (and Pi-Alkyl angles in PandaMap) and scoring strictly by distance (`100% score_dist`), matching RDKit's distance-only scoring.
+- **Consistent crystal-water handling in ProLIF & BINANA:** Ligand–water H-bonds detected natively by ProLIF or BINANA are checked against non-water polar protein atoms within the `Water Bridge` cutoff (`3.5 Å` default); bridging waters are promoted to the `Water Bridge` column (scored as `score_lig × score_prot`, deduplicated across ProLIF `HBAcceptor`/`HBDonor`), isolated waters are discarded, and water residues are excluded from non-bridge columns such as `Halogen Bond`.
 - **Engine isolation:** PandaMap-only interaction types and diagnostic columns stay exclusively in PandaMap sheets and hotspot tabs.
 
 ### Interaction Engines & Visualizations

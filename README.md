@@ -34,8 +34,8 @@ Choose between the **Windows Installer** (recommended) and the **Portable** sing
 
 | Package | File | Size | Best for |
 | :--- | :--- | :---: | :--- |
-| **Installer (Recommended)** | [**Scora_v1.0.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) | `253.0 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
-| **Portable (One-File)** | [**Scora_v1.0.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe) | `356.0 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60 s startup time). |
+| **Installer (Recommended)** | [**Scora_v1.0.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) | `253.1 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
+| **Portable (One-File)** | [**Scora_v1.0.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe) | `356.1 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60 s startup time). |
 | **Checksums** | [**SHA256SUMS.txt**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/SHA256SUMS.txt) | `< 1 KB` | Integrity verification for both executables and all 8 PDF manuals. |
 
 > **Windows SmartScreen notice:** Because Scora is a free academic tool without a paid code-signing certificate, Windows may display *"Windows protected your PC"* on first run. Click **More info → Run anyway**. No system security setting needs to be disabled.
@@ -120,11 +120,11 @@ Scora lets you cross-validate binding modes across five complementary interactio
 
 | Engine | Detection Rules | Scoring & Cutoff Behavior | Extras |
 | :--- | :--- | :--- | :--- |
-| **RDKit (Scora Custom)** | User-defined distances, angles, and curated SMARTS directly from the GUI | Strict user cutoff (`Linear`, `Gaussian`, or `Lennard-Jones-like`); zero score beyond cutoff | Full user control; supports precise (with H) and approximate (no H) H-bond-π modes |
-| **ProLIF 2.0.3** | Native ProLIF rules | Scora quality scoring applied to detected contacts | Interactive 2D and 3D HTML viewer |
-| **ODDT 0.8** | Native ODDT rules | Scora quality scoring applied to detected contacts | Interaction Fingerprint (IFP) Dice similarity |
-| **BINANA** | Native BINANA rules | Scora quality scoring applied to detected contacts | Classic AutoDock-ecosystem contact definitions |
-| **PandaMap 4.14.1** | Native PandaMap rules | Scora quality scoring; configurable weights for **Electrostatic Repulsion** (default `-1.0`) and **Covalent Bond** (default `0.0`) | Carbon-π, Donor-π, Amide-π, empirical ΔG, steric/severe clash diagnostics, burial, unsatisfied polar counts, and **100% offline** maps |
+| **RDKit (Scora Custom)** | User-defined distances, angles, and curated SMARTS directly from the GUI | Strict user cutoff (`Linear`, `Gaussian`, or `Lennard-Jones-like`); zero score beyond cutoff | Full user control; `Ignore angles` disables both angular filter and scoring; dedicated water-bridge detection |
+| **ProLIF 2.0.3** | Native ProLIF rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Interactive 2D/3D HTML viewer; promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
+| **ODDT 0.8** | Native ODDT rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Interaction Fingerprint (IFP) Dice similarity; ignores water molecules natively |
+| **BINANA** | Native BINANA rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Classic AutoDock-ecosystem definitions; promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
+| **PandaMap 4.14.1** | Native PandaMap rules | Scora quality scoring; `Ignore angles` omits H-bond & Pi-Alkyl angle/scoring; configurable weights for **Electrostatic Repulsion** (default `-1.0`) and **Covalent Bond** (default `0.0`) | Carbon-π, Donor-π, Amide-π, empirical ΔG, steric/severe clash diagnostics, burial, unsatisfied polar counts, native multi-water bridges, and **100% offline** maps |
 
 > **Scientific isolation:** PandaMap-only interaction classes and diagnostic columns appear strictly on PandaMap outputs and never leak into RDKit, ProLIF, ODDT, or BINANA tables or hotspot tabs.
 
@@ -169,14 +169,14 @@ All **8 languages** are built into the same executable (switch anytime in **Sett
 
 | Language | Code | Direct PDF Manual | Pages | Size |
 | :--- | :---: | :--- | :---: | :---: |
-| **Português (Brasil)** | `pt_BR` | [Scora_v1.0.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_pt_BR.pdf) | `27` | `5.29 MB` |
-| **English** | `en` | [Scora_v1.0.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_en.pdf) | `27` | `5.27 MB` |
-| **Español** | `es` | [Scora_v1.0.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_es.pdf) | `29` | `5.30 MB` |
-| **Français** | `fr` | [Scora_v1.0.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_fr.pdf) | `29` | `5.30 MB` |
-| **Deutsch** | `de` | [Scora_v1.0.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_de.pdf) | `29` | `5.30 MB` |
-| **Italiano** | `it` | [Scora_v1.0.0_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_it.pdf) | `28` | `5.29 MB` |
-| **日本語 (Japanese)** | `ja` | [Scora_v1.0.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_ja.pdf) | `26` | `5.70 MB` |
-| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.0.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_zh_CN.pdf) | `27` | `5.79 MB` |
+| **Português (Brasil)** | `pt_BR` | [Scora_v1.0.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_pt_BR.pdf) | `28` | `5.30 MB` |
+| **English** | `en` | [Scora_v1.0.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_en.pdf) | `28` | `5.29 MB` |
+| **Español** | `es` | [Scora_v1.0.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_es.pdf) | `29` | `5.31 MB` |
+| **Français** | `fr` | [Scora_v1.0.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_fr.pdf) | `29` | `5.31 MB` |
+| **Deutsch** | `de` | [Scora_v1.0.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_de.pdf) | `29` | `5.32 MB` |
+| **Italiano** | `it` | [Scora_v1.0.0_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_it.pdf) | `28` | `5.30 MB` |
+| **日本語 (Japanese)** | `ja` | [Scora_v1.0.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_ja.pdf) | `26` | `5.72 MB` |
+| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.0.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_zh_CN.pdf) | `27` | `5.81 MB` |
 
 <sub>*Note: translated manuals keep the original Portuguese screenshots and figures, while all text, equations, captions, and links are translated. Chart generation automatically selects installed CJK fonts on Windows for Japanese and Chinese.*</sub>
 
