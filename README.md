@@ -1,118 +1,232 @@
-DOWNLOAD
+<div align="center">
 
-The compiled executable can be downloaded from the Releases section:
+<img src="docs/scora_logo.png" alt="Scora Logo" width="96" height="96">
 
-👉 https://github.com/Thiago-Wilson/Scora/releases
-
-OBS1: WINDOWS MAY BLOCK THE PROGRAM ON NEW COMPUTERS. THIS IS EXPECTED DUE TO THE LACK OF A DIGITAL CERTIFICATE. YOU MAY NEED TO GRANT PERMISSIONS AND DISABLE SYSTEM BLOCKS.
-
-OBS2: THE PROGRAM MAY TAKE UP TO 1 MINUTE TO OPEN DUE TO FILE PREPARATION. THIS IS EXPECTED FOR PORTABLE EXECUTABLES.
-______________________________________________________________________________________________________________________
 # Scora
 
-Scora is a computational tool designed to support structure-based drug discovery through automated analysis of protein–ligand complexes.
+**Structural Characterization of Receptor–Ligand Assemblies**
 
-The software integrates interaction profiling, ligand structural descriptors, and docking score extraction into a unified workflow, enabling researchers to systematically analyze binding modes and evaluate docking results.
+Automated post-docking analysis, multi-engine protein–ligand interaction profiling, medicinal chemistry descriptors, SAR exploration, and publication-ready reporting for Windows.
 
-Scora was developed to simplify post-docking analysis and facilitate the extraction of structural information from molecular complexes.
-_______________________________________________________________________________________________________________________
-Platform
+[![Release](https://img.shields.io/badge/release-v1.0.0-1e4e79?style=for-the-badge)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
+[![Languages](https://img.shields.io/badge/languages-7%20(PT%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20DE%20%7C%20JA%20%7C%20ZH)-0f766e?style=for-the-badge)](#-languages--user-manuals-pdf)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)](LICENSE)
+[![Donate](https://img.shields.io/badge/support-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC)
 
-Windows standalone executable
+<p>
+  <a href="#-download"><strong>Download</strong></a> ·
+  <a href="#-visual-showcase"><strong>Showcase</strong></a> ·
+  <a href="#-multi-engine-interaction-analysis"><strong>Engines</strong></a> ·
+  <a href="#-docking-software-support"><strong>Docking Formats</strong></a> ·
+  <a href="#-languages--user-manuals-pdf"><strong>Manuals (PDF)</strong></a> ·
+  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#-citation"><strong>Citation</strong></a>
+</p>
 
-No Python installation required
+</div>
 
-Designed for researchers in:
+---
 
-computational chemistry
-structural biology
-medicinal chemistry
-drug discovery
-______________________________________________________________________________________________________________________
+## Download
+
+Choose between the **Windows Installer** (recommended) and the **Portable** single-file edition. Both packages include all **5 interaction engines**, all **7 interface languages**, and all **7 complete PDF user manuals**, with **no Python installation required**.
+
+| Package | File | Size | Best for |
+| :--- | :--- | :---: | :--- |
+| **Installer (Recommended)** | [**Scora_v1.0.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) | `248.2 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
+| **Portable (One-File)** | [**Scora_v1.0.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe) | `351.0 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60 s startup time). |
+| **Checksums** | [**SHA256SUMS.txt**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/SHA256SUMS.txt) | `< 1 KB` | Integrity verification for both executables and all 7 PDF manuals. |
+
+> **Windows SmartScreen notice:** Because Scora is a free academic tool without a paid code-signing certificate, Windows may display *"Windows protected your PC"* on first run. Click **More info → Run anyway**. No system security setting needs to be disabled.
+
+> **Startup time:** The **Installer** edition launches in a few seconds. Only the **Portable** single-file edition takes up to ~1 minute to unpack its scientific libraries into a temporary folder on startup.
+
+---
+
+## Why Scora?
+
+Post-docking analysis across large virtual screening or congeneric series campaigns is slow and error-prone when done manually. **Scora** unifies interaction extraction, physicochemical profiling, clustering, pharmacophore analysis, SAR decomposition, and strategic prioritization into one configurable desktop workflow:
+
+- **5 Interaction Engines in One Run:** Combine `RDKit` (Scora's customizable geometric engine), `ProLIF 2.0.3`, `ODDT 0.8`, `BINANA`, and `PandaMap 4.14.1` with a shared multiprocessing pool and per-pose property caching.
+- **Structured Excel Reports (up to ~20 tabs):** Dedicated per-engine sheets, Best Poses, Properties & SAR, R-Group Decomposition, Butina Clusters, Multi-Engine Hotspots, MPO Radar Scores, and Explainable Strategic Z-Score ranking.
+- **Rich Offline Visualizations:** Interactive `ProLIF` 2D/3D HTML viewer, `mols2grid` filterable compound gallery, PyMOL `.pml` scripts, and **100% offline PandaMap 4.14+ diagrams** (publication plates, pose-vs-reference difference maps, hydration/metallo/torsion/pocket-section maps, and interactive HTML networks).
+- **Medicinal Chemistry & SAR Toolkit:** Physicochemical descriptors (MW, LogP, TPSA, HBD, HBA, RotB, FractionCSP3, QED, SA Score, Lipinski, structural alerts), Ligand Efficiency (thermodynamic ΔG and GOLD normalized variants), 2D/3D shape/IFP/pharmacophore similarities, and PyCasta binding-pocket metrics & PFE.
+- **Multilingual & Well-Documented:** Full UI, Excel outputs, charts (including automatic CJK font selection), and detailed 25–27 page PDF manuals in **7 languages**.
+- **Built for Speed:** Optional **Active Site bubble mode** (default `10 Å` around the reference ligand, keeping intact residues and running PyCasta on the full protein) plus a **single reused worker pool** across all engines.
+
+<p align="center">
+  <img src="docs/pipeline_architecture.png" alt="Scora v1.0 Pipeline Architecture" width="900">
+</p>
+
+---
+
 ## Interface
 
 <p align="center">
-  <img src="docs/scora_interface.png" width="800">
+  <img src="docs/scora_interface.png" alt="Scora v1.0 Main Interface" width="900"><br>
+  <sub><b>Main Analysis tab</b> (English UI shown): configurable Active Site scope, 5 detection engines, geometric parameters, and per-interaction weights including PandaMap-specific terms.</sub>
 </p>
-Main Features
 
-Protein–Ligand Interaction Analysis
+---
 
-Scora automatically detects and characterizes several classes of non-covalent interactions commonly observed in biomolecular complexes:
+## Visual Showcase
 
-Hydrogen bonds,
-Hydrophobic interactions,
-π–π stacking,
-π–cation interactions,
-Salt bridges,
-Additional interaction geometries relevant for ligand binding
+Actual outputs generated by Scora on molecular docking complexes:
 
-Interaction data are exported in structured formats suitable for downstream statistical or cheminformatics analysis.
-______________________________________________________________________________________________________________________
-Ligand Structural Descriptors
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/pandamap_plate.png" alt="PandaMap Publication Plate" width="100%"><br>
+      <sub><b>PandaMap 4.14+ Publication Plate (100% offline)</b><br>2D pocket contour, contact matrix, distance validation, and B-factor rigidity.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/pandamap_diff.png" alt="PandaMap Difference Diagram" width="100%"><br>
+      <sub><b>Pose vs. Co-crystallized Reference Comparison</b><br>Highlights shared, lost, and newly formed interactions side by side.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/prolif_3d.png" alt="ProLIF 3D HTML Viewer" width="100%"><br>
+      <sub><b>Interactive ProLIF 2D / 3D HTML Viewer</b><br>Inspect individual poses and residue-level contacts directly in your browser.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/rgroup_3metrics.png" alt="R-Group SAR Analysis" width="100%"><br>
+      <sub><b>R-Group SAR Decomposition</b><br>2D substituent structures aligned alongside LogP, Dock Score, and QED distributions.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/hotspots_prolif.png" alt="Multi-Engine Hotspots" width="100%"><br>
+      <sub><b>Multi-Engine Interaction Hotspots</b><br>Residue contact frequencies stacked by interaction class per engine.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/cluster_butina.png" alt="Butina Clustering" width="100%"><br>
+      <sub><b>Butina Clustering (in-place RMSD)</b><br>Groups binding modes without artificial alignment across 100 docking poses.</sub>
+    </td>
+  </tr>
+</table>
 
-Scora computes multiple descriptors frequently used in medicinal chemistry and cheminformatics, including:
+<p align="center">
+  <img src="docs/mols2grid_filters.png" alt="mols2grid Interactive Gallery" width="880"><br>
+  <sub><b>Interactive <code>mols2grid</code> Compound Gallery</b>: filter poses dynamically by Final Weighted Score, Dock Score, Ligand Efficiency, QED, SA Score, and SMARTS substructure search.</sub>
+</p>
 
-Molecular shape descriptors
+---
 
-Surface and geometric properties
+## Multi-Engine Interaction Analysis
 
-Structural complexity metrics
+Scora lets you cross-validate binding modes across five complementary interaction engines in the same run:
 
-Additional physicochemical parameters relevant for ligand evaluation
+| Engine | Detection Rules | Scoring & Cutoff Behavior | Extras |
+| :--- | :--- | :--- | :--- |
+| **RDKit (Scora Custom)** | User-defined distances, angles, and curated SMARTS directly from the GUI | Strict user cutoff (`Linear`, `Gaussian`, or `Lennard-Jones-like`); zero score beyond cutoff | Full user control; supports precise (with H) and approximate (no H) H-bond-π modes |
+| **ProLIF 2.0.3** | Native ProLIF rules | Scora quality scoring applied to detected contacts | Interactive 2D and 3D HTML viewer |
+| **ODDT 0.8** | Native ODDT rules | Scora quality scoring applied to detected contacts | Interaction Fingerprint (IFP) Dice similarity |
+| **BINANA** | Native BINANA rules | Scora quality scoring applied to detected contacts | Classic AutoDock-ecosystem contact definitions |
+| **PandaMap 4.14.1** | Native PandaMap rules | Scora quality scoring; configurable weights for **Electrostatic Repulsion** (default `-1.0`) and **Covalent Bond** (default `0.0`) | Carbon-π, Donor-π, Amide-π, empirical ΔG, steric/severe clash diagnostics, burial, unsatisfied polar counts, and **100% offline** maps |
 
-These descriptors allow rapid comparison of ligands and support compound prioritization workflows.
-_______________________________________________________________________________________________________________________
+> **Scientific isolation:** PandaMap-only interaction classes and diagnostic columns appear strictly on PandaMap outputs and never leak into RDKit, ProLIF, ODDT, or BINANA tables or hotspot tabs.
 
-Docking Result Analysis
+---
 
-Scora can automatically extract relevant scoring information from docking outputs generated by different docking engines, enabling efficient analysis of docking campaigns and comparison of predicted binding poses.
-________________________________________________________________________________________________________________________
-Typical Applications
+## Docking Software Support
 
-Scora can be used in several stages of structure-based drug discovery, including:
+Scora reads `.sdf` and `.mol2` ligand files (both single-pose and multi-molecule files). When multiple ligands share the same `.sdf` or `.mol2`, Scora automatically restarts pose numbering (`1, 2, 3...`) per ligand across all engines while preserving original pose IDs for single-pose files (such as GOLD and DiffDock).
 
-Post-docking analysis
-Interaction profiling
-Ligand prioritization
-Structure–activity relationship (SAR) studies
-Binding mode comparison
-________________________________________________________________________________________________________________________
-Quick Start
+| Status | Software / Format | Score Direction | Key Tags / Notes |
+| :---: | :--- | :--- | :--- |
+| **Validated** *(real outputs)* | **CCDC GOLD** | Higher is better | `Gold.PLP.Fitness`, `Chemscore`, `Goldscore`, `ASP`, `Gold.Score`, internal strain |
+| **Validated** *(real outputs)* | **Carsidock** | Lower is better | `S-Score`, `affinity`, `score` |
+| **Initial support** *(synthetic-tested)* | **AutoDock Vina / AutoDock4 / AutoDock-GPU / Smina / Gnina / QuickVina / Meeko** | Lower is better | `vina_result`, `minimizedAffinity`, `free_energy`, `REMARK VINA RESULT:`, `REMARK ESTIMATED FREE ENERGY OF BINDING =` |
+| **Initial support** *(synthetic-tested)* | **Schrödinger Glide** | Lower is better | `r_i_docking_score`, `r_i_glide_gscore`, `r_i_glide_emodel`, `r_i_glide_energy`, `r_i_glide_einternal` |
+| **Initial support** *(synthetic-tested)* | **UCSF DOCK 6** | Lower is better | Multi-block MOL2 headers (`########## Name:`), `Grid_Score`, `Amber_Score`, `Hawkins_GBSA_Score`, `Internal_energy_repulsive` |
+| **Initial support** *(synthetic-tested)* | **DockThor (LNCC)** | Lower is better | `Affinity`, `DockTScore`, `Total_Energy`, `Intermolecular_Energy`, `Compound` |
+| **Initial support** *(synthetic-tested)* | **DiffDock / DiffDock-L / SurfDock** | Higher is better | Parses `rankN_confidenceX.sdf` (parent folder as ligand name) or `diffdock_confidence` / `surfscore` |
+| **Initial support** *(synthetic-tested)* | **rDock / RxDock** | Lower is better | Prioritizes `SCORE.INTER` (`SCORE.INTRA` as strain) |
+| **Initial support** *(synthetic-tested)* | **PLANTS** | Lower is better | `PLANTS_SCORE`, `TOTAL_SCORE`, `SCORE` |
+| **Initial support** *(synthetic-tested)* | **Discovery Studio CDOCKER** | Auto-detected | Raw tags (`lower is better`) vs. negated `-CDOCKER_*` tags (`higher is better`) |
+| **Initial support** *(synthetic-tested)* | **OpenEye FRED / HYBRID** | Lower is better | `FRED Chemgauss4 Score`, `HYBRID Chemgauss4 Score`, `Chemgauss4` |
+| **Initial support** *(synthetic-tested)* | **CCG MOE** | Lower is better | `S`, `E_refine`, `E_score2`, `E_score1` (requires MOE signature) |
+| **Initial support** *(synthetic-tested)* | **BioSolveIT FlexX / LeadIT / SeeSAR** | Lower is better | `Hyde`, `flexx_score`, `docking_score` |
+| **Initial support** *(synthetic-tested)* | **LeDock** | Lower is better | Converted `.sdf`/`.mol2` outputs (`score`, `energy`, `affinity`) |
+| **Fallback** | **Other tools** | Auto | `GenericParser` reads common `docking_score`, `score`, `affinity`, and `energy` tags |
 
-1. Download the latest release
-3. Run Scora.exe
-3. Select the docking results directory
-4. Start the analysis
-_________________________________________________________________________________________________________________________
-Future Development
+<details>
+<summary><strong>Important file-format notes (PDBQT, Glide <code>_pv.sdf</code>, and validation status)</strong></summary>
 
-Future versions of Scora aim to expand support for:
+- **`.pdbqt` and `.dlg` files:** Scora scans `.sdf` and `.mol2` only, because RDKit loses bond order and aromaticity when parsing raw PDBQT files. Convert AutoDock4/Vina/Smina poses to `.sdf` first using **Meeko** (`mk_export.py`, which writes `> <free_energy>`) or **OpenBabel**.
+- **Glide Pose Viewer (`_pv.sdf`):** Some exports include the receptor protein as the first entry of the `_pv.sdf` file. Export ligand poses only before running Scora.
+- **Validation transparency:** Only GOLD and Carsidock have been validated end-to-end with real docking outputs so far. Additional software parsers are based on official documentation and synthetic test files; bug reports and anonymized sample outputs are very welcome in [Issues](https://github.com/Thiago-Wilson/Scora/issues).
 
-additional docking engines
-improved structural descriptors
-expanded interaction detection
-enhanced visualization and reporting tools
-________________________________________________________________________________________________________________________
-Contributing
+</details>
 
-Suggestions, feature requests, and bug reports are welcome.
+---
 
-The Scora is completely free, but if you want and are able, please help maintain this project and fund new ones.
+## Languages & User Manuals (PDF)
 
-https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC
-________________________________________________________________________________________________________________________
-License
+All **7 languages** are built into the same executable (switch anytime in **Settings** and restart). Complete, undergraduate-friendly PDF manuals (25–27 pages each, hyperlinked index, equations, examples, and literature references) are bundled inside the app and also available for direct download below:
 
-MIT
-________________________________________________________________________________________________________________________
+| Language | Code | Direct PDF Manual | Pages | Size |
+| :--- | :---: | :--- | :---: | :---: |
+| **Português (Brasil)** | `pt_BR` | [Scora_v1.0.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_pt_BR.pdf) | `25` | `5.21 MB` |
+| **English** | `en` | [Scora_v1.0.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_en.pdf) | `25` | `5.20 MB` |
+| **Español** | `es` | [Scora_v1.0.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_es.pdf) | `27` | `5.22 MB` |
+| **Français** | `fr` | [Scora_v1.0.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_fr.pdf) | `27` | `5.22 MB` |
+| **Deutsch** | `de` | [Scora_v1.0.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_de.pdf) | `26` | `5.23 MB` |
+| **日本語 (Japanese)** | `ja` | [Scora_v1.0.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_ja.pdf) | `25` | `5.62 MB` |
+| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.0.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_zh_CN.pdf) | `25` | `5.71 MB` |
 
-Citation
+<sub>*Note: translated manuals keep the original Portuguese screenshots and figures, while all text, equations, captions, and links are translated. Chart generation automatically selects installed CJK fonts on Windows for Japanese and Chinese.*</sub>
 
-If you use Scora in your research, please consider citing the project or referencing this repository. 
+---
 
-Thiago Wilson (2026).
-Scora: Structural Characterization of Receptor–Ligand Assemblies.
+## Quick Start
+
+1. **Download** [`Scora_v1.0.0_Setup.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) (recommended) or [`Scora_v1.0.0_Portable.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe).
+2. **Launch Scora** (for the installer, finish the wizard and use the Start Menu / Desktop shortcut).
+3. **Select your inputs** on the *Main Analysis* tab:
+   - **Ligands Folder** (`.sdf` / `.mol2` docking outputs)
+   - **Protein File** (`.pdb`)
+   - **Reference Ligand** (optional, e.g. co-crystallized ligand for similarity, Active Site bubble, and PyCasta pocket metrics)
+   - **Results Spreadsheet** (output `.xlsx` path)
+4. **Choose your interaction engines** (`RDKit`, `ProLIF`, `ODDT`, `BINANA`, and/or `PandaMap`) and adjust optional tabs (SAR, R-Group, MPO, Clusters, Hotspots, Visualizations).
+5. **Click *Start Analysis***. Open the generated Excel workbook, HTML viewers, PNG figures, and PyMOL `.pml` script from the output folder.
+
+---
+
+## What's New in the Updated v1.0.0 Build
+
+See [CHANGELOG.md](CHANGELOG.md) for the complete summary of scientific fixes, new features, and performance upgrades introduced since the original March 2026 release (including SVD ring normals, strict cutoffs, revised SMARTS rules, real ODDT IFP Dice similarity, aligned 3D shape similarity, in-place Butina RMSD, PandaMap 4.14.1 offline integration, 7 languages, 7 PDF manuals, expanded docking parsers, per-ligand pose renumbering, and the Windows installer).
+
+---
+
+## Support & Contributing
+
+Scora is completely free for academic and personal research. Feedback, bug reports, feature suggestions, and anonymized sample docking outputs (to help validate additional docking engines) are very welcome through [GitHub Issues](https://github.com/Thiago-Wilson/Scora/issues).
+
+If Scora helps your research and you would like to support ongoing development:
+
+[![Donate via PayPal](https://img.shields.io/badge/Donate%20via%20PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC)
+
+Developed at the **Laboratory of Molecular Modeling & QSAR (ModMolQSAR)**, Faculty of Pharmacy, Federal University of Rio de Janeiro (**UFRJ**), Brazil.  
+Contact: `thiagowrc@gmail.com`
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## Citation
+
+If you use Scora in your research, please cite the software repository (and the accompanying manuscript once published):
+
+```text
+Wilson, T. (2026). Scora: Structural Characterization of Receptor-Ligand Assemblies (v1.0.0).
 https://github.com/Thiago-Wilson/Scora
+```
 
-Costa, T. et al. Scora: an Integrated Tool for Automated Post-Docking Analysis and Multi-Criteria Ligand Prioritization. 2026
+<sub>Costa, T. et al. <em>Scora: an Integrated Tool for Automated Post-Docking Analysis and Multi-Criteria Ligand Prioritization.</em> 2026.</sub>
