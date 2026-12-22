@@ -11,7 +11,7 @@ Automated post-docking analysis, multi-engine protein–ligand interaction profi
 [![Release](https://img.shields.io/badge/release-v1.0.0-1e4e79?style=for-the-badge)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
 [![Languages](https://img.shields.io/badge/languages-7%20(PT%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20DE%20%7C%20JA%20%7C%20ZH)-0f766e?style=for-the-badge)](#-languages--user-manuals-pdf)
-[![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/license-Freeware%20(All%20Rights%20Reserved)-1e4e79?style=for-the-badge)](LICENSE)
 [![Donate](https://img.shields.io/badge/support-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC)
 
 <p>
@@ -216,7 +216,8 @@ Contact: `thiagowrc@gmail.com`
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Scora is distributed **free of charge** in compiled form under the [Scora Freeware License](LICENSE) (All Rights Reserved, attribution/citation requested, no resale or redistribution of modified builds).  
+Bundled open-source libraries are credited under their respective licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
