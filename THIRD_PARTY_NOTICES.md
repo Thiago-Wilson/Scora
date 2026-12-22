@@ -37,8 +37,8 @@ Scora bundles and integrates the following open-source libraries and scientific 
 ### MDAnalysis (LGPL-3.0-or-later)
 `MDAnalysis` is used as a transitive dependency of `ProLIF`. Source code and license terms (GNU Lesser General Public License v3.0 or later) are available at https://www.mdanalysis.org and https://www.gnu.org/licenses/lgpl-3.0.html. In the installed (`--onedir`) edition, bundled files reside in the `_internal/` folder. As stated in Section 5 of Scora's [LICENSE](LICENSE), nothing in Scora's license restricts rights granted by the LGPL.
 
-### Unused Dependency Note: `plyfile` (GPL-3.0-or-later)
-The current `v1.0.0` compiled builds inadvertently included `plyfile` `1.1.3` (https://github.com/dranjan/python-plyfile, GPL-3.0-or-later) because it was listed as a PyInstaller hidden import due to `PyCasta`'s package metadata. Neither Scora nor `PyCasta` nor `trimesh` imports or invokes `plyfile` at runtime, and it is scheduled to be removed from the build specifications in the next update. Full GPL v3 text: https://www.gnu.org/licenses/gpl-3.0.html.
+### Removed Unused Dependency: `plyfile` (GPL-3.0-or-later)
+Earlier `v1.0.0` builds inadvertently bundled `plyfile` (listed only in `PyCasta` metadata). Neither Scora nor `PyCasta` nor `trimesh` imports it at runtime, and it is explicitly excluded from current builds.
 
 ## Acknowledgments & Citations
 Researchers using Scora are encouraged to cite the underlying scientific libraries relevant to their analyses (RDKit, ProLIF, ODDT, BINANA, PandaMap, PyCAST, MDAnalysis, pmapper, and mols2grid). Full references are included in the Scora PDF manuals.

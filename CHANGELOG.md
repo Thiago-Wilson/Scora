@@ -4,12 +4,13 @@ All notable updates to the **Scora v1.0.0** release are documented here.
 
 ## v1.0.0 (Updated Release — December 2026)
 
-This major refresh replaces the original separate Portuguese/English executables from March 2026 with **unified multilingual packages** containing all 7 languages, 7 complete PDF manuals, and extensive scientific, stability, and performance improvements.
+This major refresh replaces the original separate Portuguese/English executables from March 2026 with **unified multilingual packages** containing all **8 languages**, **8 complete PDF manuals**, license notices, and extensive scientific, stability, and performance improvements.
 
 ### Packaging & Distribution
-- **Windows Installer (`Scora_v1.0.0_Setup.exe`, 248.2 MB):** New Inno Setup installer (`--onedir` layout) that launches in seconds, requires no administrator rights by default, adds Start Menu / Desktop shortcuts, and eliminates portable temp-directory warnings.
-- **Portable One-File (`Scora_v1.0.0_Portable.exe`, 351.0 MB):** Updated standalone executable containing all 7 languages and all 7 PDF manuals in one file.
-- **Direct PDF Manuals & Checksums:** All 7 user manuals (`pt_BR`, `en`, `es`, `fr`, `de`, `ja`, `zh_CN`) and `SHA256SUMS.txt` are now published directly as release assets.
+- **Windows Installer (`Scora_v1.0.0_Setup.exe`, 253.0 MB):** Inno Setup installer (`--onedir` layout) in 7 wizard languages (incl. Italian) that launches in seconds, requires no administrator rights by default, displays/bundles `LICENSE` and `THIRD_PARTY_NOTICES.md`, and eliminates portable temp-directory warnings.
+- **Portable One-File (`Scora_v1.0.0_Portable.exe`, 356.0 MB):** Updated standalone executable containing all 8 languages, all 8 PDF manuals, `LICENSE`, and `THIRD_PARTY_NOTICES.md` in one file.
+- **Clean dependency footprint:** Explicitly excluded the unused `plyfile` (GPL-3.0-or-later) package from both builds.
+- **Direct PDF Manuals & Checksums:** All 8 user manuals (`pt_BR`, `en`, `es`, `fr`, `de`, `it`, `ja`, `zh_CN`) and `SHA256SUMS.txt` are published directly as release assets.
 
 ### Scientific & Calculation Fixes
 - **Ring normal via SVD:** Aromatic ring normals now use least-squares SVD across all ring atoms instead of only the first 3 atoms.
@@ -36,7 +37,8 @@ This major refresh replaces the original separate Portuguese/English executables
 ### Performance & Internationalization
 - **Single reused worker pool** across all interaction engines with per-pose property caching.
 - **Active Site bubble mode** (`10 Å` default around the reference ligand) keeping complete intact residues while running PyCasta on the full protein.
-- **7 built-in languages** (`pt_BR`, `en`, `es`, `fr`, `de`, `ja`, `zh_CN`) covering GUI, logs, Excel tabs/headers, HTML viewers, charts (automatic CJK font selection), and **7 complete PDF manuals** (25–27 pages each).
+- **External SMILES & R-Group core fixes:** Fixed external Pmapper `.smi`/`.json` loading without a Reference Ligand; explicit `Sim. Pmapper vs <name>` header even for a single external molecule; smart `MolFromSmiles` / `MolFromSmarts` selection for user-supplied R-Group cores (fixing `[nH]` heterocycles such as xanthines while preserving `[*:1]` attachment points); UTF-8 BOM and `#` comment support in `.smi`/`.txt` files; and a highlighted yellow notice banner in `R-Group Analysis` displaying the exact external core provided.
+- **8 built-in languages** (`pt_BR`, `en`, `es`, `fr`, `de`, `it`, `ja`, `zh_CN`) covering GUI, logs, Excel tabs/headers, HTML viewers, charts (automatic CJK font selection), and **8 complete PDF manuals** (26–29 pages each, updated with docking format guides, PandaMap diagnostic columns table, external SMILES/invariance notes, and Freeware licensing).
 
 ## v1.0.0 (Initial Public Release — March 2026)
 - First public Windows standalone release (`Scora_v1.0_br.exe` and `Scora_v1.0_en.exe`).
