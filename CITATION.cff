@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use Scora in your research, please cite it using the metadata from this file."
+type: software
+title: "Scora: Structural Characterization of Receptor-Ligand Assemblies"
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - family-names: "Costa"
+    given-names: "Thiago W. R."
+    email: "thiagowrc@gmail.com"
+    affiliation: "Laboratory of Molecular Modeling & QSAR (ModMolQSAR), Faculty of Pharmacy, Federal University of Rio de Janeiro (UFRJ)"
+repository-code: "https://github.com/Thiago-Wilson/Scora"
+url: "https://github.com/Thiago-Wilson/Scora"
+license-url: "https://github.com/Thiago-Wilson/Scora/blob/main/LICENSE"
+abstract: >-
+  Automated post-docking analysis, multi-engine protein-ligand interaction
+  profiling (RDKit, ProLIF, ODDT, BINANA, and PandaMap), medicinal chemistry
+  descriptors, R-Group SAR decomposition, clustering, hotspots analysis, and
+  publication-ready Excel/HTML/PyMOL reporting for Windows.
+keywords:
+  - molecular-docking
+  - post-docking-analysis
+  - protein-ligand-interactions
+  - virtual-screening
+  - medicinal-chemistry
+  - structure-activity-relationship
+  - rdkit
+  - prolif
+  - oddt
+  - binana
+  - pandamap

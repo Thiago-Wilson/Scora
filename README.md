@@ -10,18 +10,18 @@ Automated post-docking analysis, multi-engine protein–ligand interaction profi
 
 [![Release](https://img.shields.io/badge/release-v1.0.0-1e4e79?style=for-the-badge)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.0.0)
-[![Languages](https://img.shields.io/badge/languages-8%20(PT%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20DE%20%7C%20IT%20%7C%20JA%20%7C%20ZH)-0f766e?style=for-the-badge)](#-languages--user-manuals-pdf)
+[![Languages](https://img.shields.io/badge/languages-8%20(PT%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20DE%20%7C%20IT%20%7C%20JA%20%7C%20ZH)-0f766e?style=for-the-badge)](#languages--user-manuals-pdf)
 [![License](https://img.shields.io/badge/license-Freeware%20(All%20Rights%20Reserved)-1e4e79?style=for-the-badge)](LICENSE)
 [![Donate](https://img.shields.io/badge/support-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC)
 
 <p>
-  <a href="#-download"><strong>Download</strong></a> ·
-  <a href="#-visual-showcase"><strong>Showcase</strong></a> ·
-  <a href="#-multi-engine-interaction-analysis"><strong>Engines</strong></a> ·
-  <a href="#-docking-software-support"><strong>Docking Formats</strong></a> ·
-  <a href="#-languages--user-manuals-pdf"><strong>Manuals (PDF)</strong></a> ·
-  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
-  <a href="#-citation"><strong>Citation</strong></a>
+  <a href="#download"><strong>Download</strong></a> ·
+  <a href="#visual-showcase"><strong>Showcase</strong></a> ·
+  <a href="#multi-engine-interaction-analysis"><strong>Engines</strong></a> ·
+  <a href="#docking-software-support"><strong>Docking Formats</strong></a> ·
+  <a href="#languages--user-manuals-pdf"><strong>Manuals (PDF)</strong></a> ·
+  <a href="#quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#citation"><strong>Citation</strong></a>
 </p>
 
 </div>
@@ -34,8 +34,8 @@ Choose between the **Windows Installer** (recommended) and the **Portable** sing
 
 | Package | File | Size | Best for |
 | :--- | :--- | :---: | :--- |
-| **Installer (Recommended)** | [**Scora_v1.0.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) | `253.1 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
-| **Portable (One-File)** | [**Scora_v1.0.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe) | `356.1 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60 s startup time). |
+| **Installer (Recommended)** | [**Scora_v1.0.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Setup.exe) | `254.5 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
+| **Portable (One-File)** | [**Scora_v1.0.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Portable.exe) | `355.3 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60 s startup time). |
 | **Checksums** | [**SHA256SUMS.txt**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/SHA256SUMS.txt) | `< 1 KB` | Integrity verification for both executables and all 8 PDF manuals. |
 
 > **Windows SmartScreen notice:** Because Scora is a free academic tool without a paid code-signing certificate, Windows may display *"Windows protected your PC"* on first run. Click **More info → Run anyway**. No system security setting needs to be disabled.
@@ -48,11 +48,11 @@ Choose between the **Windows Installer** (recommended) and the **Portable** sing
 
 Post-docking analysis across large virtual screening or congeneric series campaigns is slow and error-prone when done manually. **Scora** unifies interaction extraction, physicochemical profiling, clustering, pharmacophore analysis, SAR decomposition, and strategic prioritization into one configurable desktop workflow:
 
-- **5 Interaction Engines in One Run:** Combine `RDKit` (Scora's customizable geometric engine), `ProLIF 2.0.3`, `ODDT 0.8`, `BINANA`, and `PandaMap 4.14.1` with a shared multiprocessing pool and per-pose property caching.
-- **Structured Excel Reports (up to ~20 tabs):** Dedicated per-engine sheets, Best Poses, Properties & SAR, R-Group Decomposition, Butina Clusters, Multi-Engine Hotspots, MPO Radar Scores, and Explainable Strategic Z-Score ranking.
-- **Rich Offline Visualizations:** Interactive `ProLIF` 2D/3D HTML viewer, `mols2grid` filterable compound gallery, PyMOL `.pml` scripts, and **100% offline PandaMap 4.14+ diagrams** (publication plates, pose-vs-reference difference maps, hydration/metallo/torsion/pocket-section maps, and interactive HTML networks).
+- **5 Interaction Engines in One Run:** Combine `RDKit` (Scora's customizable geometric engine), `ProLIF 2.2.3`, `ODDT 0.8`, `BINANA 2.2`, and `PandaMap 4.16.0` with a shared multiprocessing pool and per-pose property caching.
+- **Structured Excel Reports (up to 22 tabs):** Dedicated per-engine sheets, Best Poses, Properties & SAR, R-Group Decomposition, Butina Clusters, Multi-Engine Hotspots, MPO Radar Scores, and Explainable Strategic Z-Score ranking.
+- **Rich Interactive & Offline Visualizations:** Interactive `ProLIF` 2D/3D HTML viewer (loads `vis-network`/`3Dmol.js` online), `mols2grid` filterable compound gallery, PyMOL `.pml` scripts, and **100% offline PandaMap 4.16.0 diagrams & viewer** (publication plates, pose-vs-reference difference maps, hydration/metallo/torsion/pocket-section maps, and interactive HTML/SVG networks).
 - **Medicinal Chemistry & SAR Toolkit:** Physicochemical descriptors (MW, LogP, TPSA, HBD, HBA, RotB, FractionCSP3, QED, SA Score, Lipinski, structural alerts), Ligand Efficiency (thermodynamic ΔG and GOLD normalized variants), 2D/3D shape/IFP/pharmacophore similarities, and PyCasta binding-pocket metrics & PFE.
-- **Multilingual & Well-Documented:** Full UI, Excel outputs, charts (including automatic CJK font selection), and detailed 26–29 page PDF manuals in **8 languages**.
+- **Multilingual & Well-Documented:** Full UI, Excel outputs, charts (including automatic CJK font selection), and detailed 30–34 page PDF manuals in **8 languages**.
 - **Built for Speed:** Optional **Active Site bubble mode** (default `10 Å` around the reference ligand, keeping intact residues and running PyCasta on the full protein) plus a **single reused worker pool** across all engines.
 
 <p align="center">
@@ -78,7 +78,7 @@ Actual outputs generated by Scora on molecular docking complexes:
   <tr>
     <td align="center" width="50%">
       <img src="docs/pandamap_plate.png" alt="PandaMap Publication Plate" width="100%"><br>
-      <sub><b>PandaMap 4.14+ Publication Plate (100% offline)</b><br>2D pocket contour, contact matrix, distance validation, and B-factor rigidity.</sub>
+      <sub><b>PandaMap 4.16.0 Publication Plate (100% offline)</b><br>2D pocket contour, contact matrix, distance validation, and B-factor rigidity.</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/pandamap_diff.png" alt="PandaMap Difference Diagram" width="100%"><br>
@@ -98,7 +98,7 @@ Actual outputs generated by Scora on molecular docking complexes:
   <tr>
     <td align="center" width="50%">
       <img src="docs/hotspots_prolif.png" alt="Multi-Engine Hotspots" width="100%"><br>
-      <sub><b>Multi-Engine Interaction Hotspots</b><br>Residue contact frequencies stacked by interaction class per engine.</sub>
+      <sub><b>Multi-Engine Interaction Hotspots</b><br>Total residue frequencies normalized to 0–100% with proportional segments per interaction class.</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/cluster_butina.png" alt="Butina Clustering" width="100%"><br>
@@ -121,12 +121,12 @@ Scora lets you cross-validate binding modes across five complementary interactio
 | Engine | Detection Rules | Scoring & Cutoff Behavior | Extras |
 | :--- | :--- | :--- | :--- |
 | **RDKit (Scora Custom)** | User-defined distances, angles, and curated SMARTS directly from the GUI | Strict user cutoff (`Linear`, `Gaussian`, or `Lennard-Jones-like`); zero score beyond cutoff | Full user control; `Ignore angles` disables both angular filter and scoring; dedicated water-bridge detection |
-| **ProLIF 2.0.3** | Native ProLIF rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Interactive 2D/3D HTML viewer; promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
-| **ODDT 0.8** | Native ODDT rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Interaction Fingerprint (IFP) Dice similarity; ignores water molecules natively |
-| **BINANA** | Native BINANA rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring) | Classic AutoDock-ecosystem definitions; promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
-| **PandaMap 4.14.1** | Native PandaMap rules | Scora quality scoring; `Ignore angles` omits H-bond & Pi-Alkyl angle/scoring; configurable weights for **Electrostatic Repulsion** (default `-1.0`) and **Covalent Bond** (default `0.0`) | Carbon-π, Donor-π, Amide-π, empirical ΔG, steric/severe clash diagnostics, burial, unsatisfied polar counts, native multi-water bridges, and **100% offline** maps |
+| **ProLIF 2.2.3** | Native ProLIF rules (`count=True`) | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring); out-of-cutoff angle scores `0.00` | Interactive 2D/3D HTML viewer (online libs); promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
+| **ODDT 0.8** | Native ODDT rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring); out-of-cutoff angle scores `0.00` | Interaction Fingerprint (IFP) Dice similarity; ignores water molecules natively |
+| **BINANA 2.2** | Native BINANA rules | Scora quality scoring applied to detected contacts (`Ignore angles` omits H-bond angle/scoring); out-of-cutoff angle and `0 H × 0 H` H-bond pairs stay listed with `Score: 0.00` | Classic AutoDock-ecosystem definitions; promotes bridging waters to `Water Bridge`, drops isolated waters & water halogen contacts |
+| **PandaMap 4.16.0** | Native PandaMap rules | Scora quality scoring; `Ignore angles` omits H-bond angle/scoring (`Pi-Alkyl` reports no angle in PandaMap 4.16.0 and always scores by distance); out-of-cutoff angle and `0 H × 0 H` H-bond pairs stay listed with `Score: 0.00`; configurable **Electrostatic Repulsion** (`-1.0`) and **Covalent Bond** (`0.0`) weights | Carbon-π, Donor-π, Amide-π, empirical ΔG, steric/severe clash diagnostics, burial, unsatisfied polar counts, native multi-water bridges, and **100% offline** maps |
 
-> **Scientific isolation:** PandaMap-only interaction classes and diagnostic columns appear strictly on PandaMap outputs and never leak into RDKit, ProLIF, ODDT, or BINANA tables or hotspot tabs.
+> **Scoring consistency & scientific isolation:** Native detection rules of external engines are never altered. When a measured angle falls outside the configured cutoff (`score_angle = 0` in H-Bond, π–π, or Halogen Bond), or when both heavy atoms of an H-bond lack explicit and implicit hydrogens (`0 H × 0 H`, possible in `PandaMap` and `BINANA`), the interaction remains listed with `Score: 0.00`. Genuine hydroxyl–hydroxyl (`-OH···-OH`) contacts carry hydrogens on both sides and score normally. PandaMap-only interaction classes and diagnostic columns appear strictly on PandaMap outputs and never leak into RDKit, ProLIF, ODDT, or BINANA tables or hotspot tabs.
 
 ---
 
@@ -136,20 +136,20 @@ Scora reads `.sdf` and `.mol2` ligand files (both single-pose and multi-molecule
 
 | Status | Software / Format | Score Direction | Key Tags / Notes |
 | :---: | :--- | :--- | :--- |
-| **Validated** *(real outputs)* | **CCDC GOLD** | Higher is better | `Gold.PLP.Fitness`, `Chemscore`, `Goldscore`, `ASP`, `Gold.Score`, internal strain |
+| **Validated** *(real outputs)* | **CCDC GOLD** | Higher is better | `Gold.PLP.Fitness`, `Chemscore`, `Goldscore`, `ASP`, `Gold.Score`; internal strain couples compatible terms (`torsion + clash` in PLP, `torsion + vdw` in GoldScore) |
 | **Validated** *(real outputs)* | **Carsidock** | Lower is better | `S-Score`, `affinity`, `score` |
 | **Initial support** *(synthetic-tested)* | **AutoDock Vina / AutoDock4 / AutoDock-GPU / Smina / Gnina / QuickVina / Meeko** | Lower is better | `vina_result`, `minimizedAffinity`, `free_energy`, `REMARK VINA RESULT:`, `REMARK ESTIMATED FREE ENERGY OF BINDING =` |
 | **Initial support** *(synthetic-tested)* | **Schrödinger Glide** | Lower is better | `r_i_docking_score`, `r_i_glide_gscore`, `r_i_glide_emodel`, `r_i_glide_energy`, `r_i_glide_einternal` |
 | **Initial support** *(synthetic-tested)* | **UCSF DOCK 6** | Lower is better | Multi-block MOL2 headers (`########## Name:`), `Grid_Score`, `Amber_Score`, `Hawkins_GBSA_Score`, `Internal_energy_repulsive` |
 | **Initial support** *(synthetic-tested)* | **DockThor (LNCC)** | Lower is better | `Affinity`, `DockTScore`, `Total_Energy`, `Intermolecular_Energy`, `Compound` |
-| **Initial support** *(synthetic-tested)* | **DiffDock / DiffDock-L / SurfDock** | Higher is better | Parses `rankN_confidenceX.sdf` (parent folder as ligand name) or `diffdock_confidence` / `surfscore` |
-| **Initial support** *(synthetic-tested)* | **rDock / RxDock** | Lower is better | Prioritizes `SCORE.INTER` (`SCORE.INTRA` as strain) |
+| **Initial support** *(synthetic-tested)* | **DiffDock / DiffDock-L / SurfDock** | Higher is better | Parses `rank<N>_confidence` at filename start or after `_`/`-` (optional separator & `_<tag>`/`-<tag>` suffix; uncompressed `.sdf`) or `diffdock_confidence` / `surfscore` |
+| **Initial support** *(synthetic-tested)* | **rDock / RxDock** | Lower is better | Prioritizes `SCORE.INTER` (does not apply `SCORE.INTRA` when score comes from total `SCORE`, avoiding double penalty) |
 | **Initial support** *(synthetic-tested)* | **PLANTS** | Lower is better | `PLANTS_SCORE`, `TOTAL_SCORE`, `SCORE` |
 | **Initial support** *(synthetic-tested)* | **Discovery Studio CDOCKER** | Auto-detected | Raw tags (`lower is better`) vs. negated `-CDOCKER_*` tags (`higher is better`) |
 | **Initial support** *(synthetic-tested)* | **OpenEye FRED / HYBRID** | Lower is better | `FRED Chemgauss4 Score`, `HYBRID Chemgauss4 Score`, `Chemgauss4` |
 | **Initial support** *(synthetic-tested)* | **CCG MOE** | Lower is better | `S`, `E_refine`, `E_score2`, `E_score1` (requires MOE signature) |
 | **Initial support** *(synthetic-tested)* | **BioSolveIT FlexX / LeadIT / SeeSAR** | Lower is better | `Hyde`, `flexx_score`, `docking_score` |
-| **Initial support** *(synthetic-tested)* | **LeDock** | Lower is better | Converted `.sdf`/`.mol2` outputs (`score`, `energy`, `affinity`) |
+| **Initial support** *(synthetic-tested)* | **LeDock** | Lower is better | Convert `.dok` to uncompressed `.sdf`/`.mol2` first (`score`, `energy`, `affinity`) |
 | **Fallback** | **Other tools** | Auto | `GenericParser` reads common `docking_score`, `score`, `affinity`, and `energy` tags |
 
 <details>
@@ -165,18 +165,18 @@ Scora reads `.sdf` and `.mol2` ligand files (both single-pose and multi-molecule
 
 ## Languages & User Manuals (PDF)
 
-All **8 languages** are built into the same executable (switch anytime in **Settings** and restart). Complete, undergraduate-friendly PDF manuals (26–29 pages each, hyperlinked index, equations, examples, and literature references) are bundled inside the app and also available for direct download below:
+All **8 languages** are built into the same executable (switch anytime in **Settings** and restart). Complete, undergraduate-friendly PDF manuals (30–34 pages each, hyperlinked index, equations, examples, and literature references) are bundled inside the app and also available for direct download below:
 
 | Language | Code | Direct PDF Manual | Pages | Size |
 | :--- | :---: | :--- | :---: | :---: |
-| **Português (Brasil)** | `pt_BR` | [Scora_v1.0.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_pt_BR.pdf) | `28` | `5.30 MB` |
-| **English** | `en` | [Scora_v1.0.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_en.pdf) | `28` | `5.29 MB` |
-| **Español** | `es` | [Scora_v1.0.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_es.pdf) | `29` | `5.31 MB` |
-| **Français** | `fr` | [Scora_v1.0.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_fr.pdf) | `29` | `5.31 MB` |
-| **Deutsch** | `de` | [Scora_v1.0.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_de.pdf) | `29` | `5.32 MB` |
-| **Italiano** | `it` | [Scora_v1.0.0_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_it.pdf) | `28` | `5.30 MB` |
-| **日本語 (Japanese)** | `ja` | [Scora_v1.0.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_ja.pdf) | `26` | `5.72 MB` |
-| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.0.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_zh_CN.pdf) | `27` | `5.81 MB` |
+| **Português (Brasil)** | `pt_BR` | [Scora_v1.0.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_pt_BR.pdf) | `33` | `5.85 MB` |
+| **English** | `en` | [Scora_v1.0.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_en.pdf) | `33` | `5.84 MB` |
+| **Español** | `es` | [Scora_v1.0.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_es.pdf) | `34` | `5.86 MB` |
+| **Français** | `fr` | [Scora_v1.0.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_fr.pdf) | `34` | `5.87 MB` |
+| **Deutsch** | `de` | [Scora_v1.0.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_de.pdf) | `34` | `5.87 MB` |
+| **Italiano** | `it` | [Scora_v1.0.0_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_it.pdf) | `33` | `5.85 MB` |
+| **日本語 (Japanese)** | `ja` | [Scora_v1.0.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_ja.pdf) | `31` | `6.31 MB` |
+| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.0.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.0.0/Scora_v1.0.0_Manual_zh_CN.pdf) | `30` | `6.39 MB` |
 
 <sub>*Note: translated manuals keep the original Portuguese screenshots and figures, while all text, equations, captions, and links are translated. Chart generation automatically selects installed CJK fonts on Windows for Japanese and Chinese.*</sub>
 
@@ -227,8 +227,8 @@ Bundled open-source libraries are credited under their respective licenses in [T
 If you use Scora in your research, please cite the software repository (and the accompanying manuscript once published):
 
 ```text
-Wilson, T. (2026). Scora: Structural Characterization of Receptor-Ligand Assemblies (v1.0.0).
+Costa, T. W. R. (2026). Scora: Structural Characterization of Receptor-Ligand Assemblies (v1.0.0).
 https://github.com/Thiago-Wilson/Scora
 ```
 
-<sub>Costa, T. et al. <em>Scora: an Integrated Tool for Automated Post-Docking Analysis and Multi-Criteria Ligand Prioritization.</em> 2026.</sub>
+<sub>Costa, T. W. R. et al. <em>Scora: an Integrated Tool for Automated Post-Docking Analysis and Multi-Criteria Ligand Prioritization.</em> 2026.</sub>
