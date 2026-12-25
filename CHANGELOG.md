@@ -1,6 +1,33 @@
 # Changelog
 
-All notable updates to the **Scora v1.0.0** release are documented here.
+All notable updates to **Scora** are documented here.
+
+## v1.1.0 (December 2026)
+
+Major cavity-analysis upgrade replacing `PyCasta` with a statically linked Windows build of **`fpocket 4.2.5`** (MIT + Qhull), reducing unpacked bundle size by ~52 MB (~851 MB total) while adding spatial pose–pocket metrics, configurable Hotspots palettes, Best Poses selectors, and updated multilingual manuals.
+
+### Cavity Detection & Pose–Pocket Metrics (`fpocket 4.2.5`)
+- **Replaced `PyCasta` with `fpocket 4.2.5`:** Static Windows binary (`0.71 MB`, `KERNEL32.dll`/`msvcrt.dll` only) runs on the full protein even in Active Site `10 Å` mode, promoting `MSE`, expanded metals, and intact organometallic cofactors (`HEM`, `SF4`, `B12`) to `ATOM` records while excluding water and non-metallic organic buffers.
+- **Full native descriptor table + `% Apolar SASA`:** `Pocket Details` lists reference `PFE (%)` and `OVL (%)` first (highlighting the matched **Ligand Pocket** in green), followed by all 19 native `fpocket` descriptors, derived `% Apolar SASA` (`Shrake & Rupley, 1973`), and a **Ligand Pocket Profile** summary block in the top banner and bottom card (with independent number formats and autofilter stopping cleanly before the card).
+- **Hypothetical `PFE` note (`OVL = 0%`):** Clarified in the spreadsheet banner and all 8 manuals that `PFE` on cavities without the reference ligand represents the theoretical `Ligand Volume / Pocket Volume` ratio (useful to gauge fit in alternative/allosteric cavities).
+- **5 Pocket × Pose metrics (per ligand/pose):**
+  - `OVL (%)` (*on by default*): % of pose heavy atoms inside ≥ 1 pocket alpha sphere (`d ≤ r`).
+  - `Pocket Coverage (%)` (*on by default*): % of pocket alpha spheres occupied by pose heavy atoms.
+  - `Polar/Apolar Compatibility (%)` (*off by default*): polarity match between covered atoms and covering alpha spheres.
+  - `Ligand/Pocket Length Ratio` (*off by default*, target `0.7`): max 3D heavy-atom span divided by max alpha-sphere pair distance.
+  - `Charge Complementarity` (*off by default*): `q_lig × (−Pocket Charge Score)` based on explicit ligand formal charges.
+- **Updated defaults & Target Snapshot:** `PFE` (target `55%`, Mecozzi & Rebek 1998), `OVL (%)`, and `Pocket Coverage (%)` start checked in MPO, Strategic Index (`W3`), Dashboard, and R-Group (`16` default Strategic Index metrics across `W1–W4`). Fixed receptor descriptors (`Normalized Flexibility`, `Pocket Polar Atoms (%)`, `Pocket Charge Score`, `Druggability Score`, `Volume`) display as context in `Target Snapshot` without entering single-run Z-Scores.
+
+### GUI, Reporting & Visual Polish
+- **`Best Poses` selectors:** Added optional unchecked criteria (`Ligand Efficiency`, `PFE [Ligand Pocket Rank X]`, `PFE [Rank 1]`, `OVL (%)`, `Pocket Coverage (%)`, `ΔG [PandaMap]`) plus clearer deduplication label (`Group into 1 row per ligand (tie-breaker: Final Weighted Score)`).
+- **Hotspots color palette selector:** Choose from 13 palettes (`tab20c` default, `tab20b`, `tab20`, `Paired`, `Set2`, `Set3`, `colorblind`, `muted`, `deep`, `viridis`, `plasma`, `cividis`, `rocket`).
+- **Strategic Summary layout & formatting fixes:** Removed blank columns in `Z × W` Decomposition (`A=Rank`, merged `B:C=Ligand`, `D=Pose`, `E=Super Score`, `F+=metrics`), increased wrapped header height (`48 pt`), removed redundant `Ligand Pocket Rank` column from `SAR Analysis`, fixed `+0` → `0` neutral `Pocket Charge Score`, and fixed integer regex rounding of `Volume ... (Rank X)` columns (`0.00` preserved).
+- **Updated `W3` label & i18n:** Renamed `W3` weight label to `Volumetric / Pocket (PFE, OVL...)` noting `Charge Complementarity`, fixed `Pocket Details` row 1 banner i18n regex across all 7 non-Portuguese languages, and bumped About tab, window title, and installer to `v1.1`.
+- **8 refreshed PDF manuals:** Added `fpocket` ranking formula (`Score` ≠ `Druggability Score`) and fixed-metrics interpretation table with clickable DOIs (`Schmidtke & Barril, 2010`; `Shrake & Rupley, 1973`), `PFE` vs. `OVL (%)` worked example, `Best Poses` curation guide, updated v1.1 Dashboard figures (Figures 7 & 9 with `OVL`, `Pocket Coverage`, and `PFE 46–64%` band), honest `_MEI*` portable DLL note, and `v1.1` cover badges.
+
+### Packaging & Testing
+- **Installer (`Scora_v1.1.0_Setup.exe`, `254.0 MB`)** and **Portable (`Scora_v1.1.0_Portable.exe`, `354.8 MB`)**, both verified lighter than `v1.0.0`, excluding `plyfile`/`pycasta`/`msms`.
+- Verified with `346/346` unit tests passing, `check_locales.py` (`0` errors, `997` strings × `8` languages), and an 8-scenario real-complex validation matrix (`2H44`, `8HDH`, `6OB6`, `1HVR` charged `q=0/−1/+1`, `1A2I` native dianion `q=−2`, `1AZM` edge cases).
 
 ## v1.0.0 (Updated Release — December 2026)
 

@@ -11,7 +11,7 @@ Scora bundles and integrates the following open-source libraries and scientific 
 | **ODDT** | `0.8` *(pkg metadata `0.6.0`)* | BSD | https://github.com/oddt/oddt |
 | **BINANA** | `2.2` *(vendored, 2021)* | Apache-2.0 | https://durrantlab.pitt.edu/binana/ |
 | **PandaMap** | `4.16.0` | MIT | https://github.com/pritampanda15/PandaMap |
-| **PyCasta (PyCAST)** | `1.0.8` | MIT | *(vendored with Scora; Copyright (c) 2022 Jinhang Jiang)* |
+| **fpocket** | `4.2.5` *(commit `16ff6d5`, static Windows build)* | MIT *(+ Qhull License)* | https://github.com/Discngine/fpocket |
 | **MDAnalysis** | `2.10.0` | **LGPL-3.0-or-later** *(contributions LGPL-2.1+)* | https://www.mdanalysis.org |
 | **pmapper** | `1.1.3` | BSD | https://github.com/DrrDom/pmapper |
 | **mols2grid** | `2.1.0` | Apache-2.0 | https://github.com/cbouy/mols2grid |
@@ -65,8 +65,11 @@ Depending on the build target, PyInstaller may also bundle the following transit
 
 As stated in Section 5 of Scora's [LICENSE](LICENSE), nothing in Scora's license restricts rights granted by the LGPL.
 
-### Removed Unused Dependency: `plyfile` (GPL-3.0-or-later)
-Earlier `v1.0.0` builds inadvertently bundled `plyfile` (listed only in `PyCasta` metadata). Neither Scora nor `PyCasta` nor `trimesh` imports it at runtime, and it is explicitly excluded from current builds.
+### Bundled `fpocket 4.2.5` Binary & Windows Compatibility Patch
+Scora v1.1 replaces `PyCasta` with a statically linked Windows build of [`fpocket 4.2.5`](https://github.com/Discngine/fpocket) (commit `16ff6d5`), bundled under `scora_vendor/fpocket/fpocket.exe` together with `FPOCKET_LICENSE.txt` (MIT License, Copyright (c) 2020 Peter Schmidtke & Vincent Le Guilloux) and `QHULL_COPYING.txt` (Qhull, Copyright (c) 1993–2003, The Geometry Center, University of Minnesota; original source available at http://www.qhull.org). Compiled with MSYS2 `mingw-w64-x86_64-gcc 16.2.0` (`-O2 -std=gnu99 -ffp-contract=off -DM_NO_MOLFILE -DMNO_MEM_DEBUG -static`, excluding `topology.o`, `read_mmcif.o`, `libmolfile_plugin.a`, and `-pg`), linking only against `KERNEL32.dll` and `msvcrt.dll`. One Windows compatibility patch was applied to `headers/os_compat.h` (`m_mkdir_p`, skipping the drive prefix `X:\` / `X:/` so `_mkdir("X:")` does not fail with `EACCES`). Qhull sources were not modified.
+
+### Removed Legacy / Unused Dependencies (`PyCasta` & `plyfile`)
+Scora v1.1 removes `PyCasta (PyCAST) 1.0.8` in favor of `fpocket 4.2.5`. Earlier `v1.0.0` builds also inadvertently bundled `plyfile` (listed only in `PyCasta` metadata), which remains explicitly excluded from current builds.
 
 ## Acknowledgments & Citations
-Researchers using Scora are encouraged to cite the underlying scientific libraries relevant to their analyses (RDKit, ProLIF, ODDT, BINANA, PandaMap, PyCAST, MDAnalysis, pmapper, and mols2grid). Full references are included in the Scora PDF manuals.
+Researchers using Scora are encouraged to cite the underlying scientific libraries relevant to their analyses (RDKit, ProLIF, ODDT, BINANA, PandaMap, fpocket, MDAnalysis, pmapper, and mols2grid). Full references are included in the Scora PDF manuals.
