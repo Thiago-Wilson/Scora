@@ -26,6 +26,11 @@ Automated post-docking analysis, multi-engine protein–ligand interaction profi
 
 </div>
 
+<p align="center">
+  <img src="docs/scora_walkthrough.gif" alt="Scora v1.0.0 Workflow Tour" width="840"><br>
+  <sub><b>26-second tour of Scora v1.0.0</b>: from inputs and 5 interaction engines to normalized 0–100% hotspots, offline PandaMap plates, interactive 3D ProLIF viewer, R-Group SAR, Butina clustering, and <code>mols2grid</code> gallery.</sub>
+</p>
+
 ---
 
 ## Download
