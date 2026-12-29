@@ -10,7 +10,7 @@ Scora bundles and integrates the following open-source libraries and scientific 
 | **ProLIF** | `2.2.3` | Apache-2.0 | https://github.com/chemosim-lab/ProLIF |
 | **ODDT** | `0.8` *(pkg metadata `0.6.0`)* | BSD | https://github.com/oddt/oddt |
 | **BINANA** | `2.2` *(vendored, 2021)* | Apache-2.0 | https://durrantlab.pitt.edu/binana/ |
-| **PandaMap** | `4.16.0` | MIT | https://github.com/pritampanda15/PandaMap |
+| **PandaMap** | `4.17.5` | MIT | https://github.com/pritampanda15/PandaMap |
 | **fpocket** | `4.2.5` *(commit `16ff6d5`, static Windows build)* | MIT *(+ Qhull License)* | https://github.com/Discngine/fpocket |
 | **MDAnalysis** | `2.10.0` | **LGPL-3.0-or-later** *(contributions LGPL-2.1+)* | https://www.mdanalysis.org |
 | **pmapper** | `1.1.3` | BSD | https://github.com/DrrDom/pmapper |

@@ -2,6 +2,28 @@
 
 All notable updates to **Scora** are documented here.
 
+## v1.2.0 (December 2026)
+
+Feature and visualization upgrade introducing pocket lining residues, configurable consensus base-engine selection, official `ProLIF` interaction barcode plots with Top N / palette controls, **`PandaMap 4.17.5`** (with 5 new offline diagrams), and expanded 34–41 page multilingual PDF manuals featuring a 15-figure interpretation guide.
+
+### Cavity Lining & Consensus Control
+- **Pocket lining residues (`fpocket 4.2.5`):** Appended `"Pocket Residues"` as column `AA` in `Pocket Details` (omitting chain prefix for single-chain proteins, preserving `CHAIN:` for multichain, retaining promoted `MSE`, metals, and cofactors) and added a wrapped `A:I` card row below `Ligand Pocket Profile` with dynamic row height.
+- **Base Engine selector (`Strategic Index` / `MPO` / Reports):** Added `Base Engine` dropdown in the configuration tab (`Automatic (first active)` default, or explicit `RDKit`/`ProLIF`/`ODDT`/`BINANA`/`PandaMap`) with `WARNING` log + automatic fallback if the chosen engine is inactive or yields no valid poses. The active base engine is recorded in `Strategic Summary` row `A15`.
+
+### `ProLIF` Interaction Barcode Plot
+- **Native barcode without re-running ProLIF:** Added `generate_prolif_barcode` (default `True`) using `prolif.plotting.barcode.Barcode` directly from existing ProLIF results, displaying `REF` first, localized Scora legend labels, subtle `#CBD5E1` residue dividers, saved to `hotspot_plots/prolif_barcode.png` and embedded in `Hotspots (ProLIF)`.
+- **Dedicated GUI controls:** Pose mode (`All poses`, `Best pose per ligand`, `Ref + Top N poses`, `Top N per ligand`), `Top N` count, ranking criterion (respecting `higher`/`lower`/`target` direction + dynamic `PFE` and `Total Hotspot Frequency`), top residue limit (`30` default), and 14 color palettes (`ProLIF (Default)` + 13 matplotlib/seaborn palettes), with input validation and dynamic Excel subtitles (handling `no reference` cleanly).
+
+### `PandaMap 4.17.5` Integration & Visual Guide
+- **Upgraded `PandaMap` `4.16.0 → 4.17.5`:** Fixes duplicate PDB/PDBQT atom-name handling and adds formal-charge-aware electrostatics in `energy`/`esp` maps (MIT license, zero new runtime dependencies).
+- **5 new optional offline diagrams (default `False`):** `Energy Attribution`, `Growth Map`, `ESP Map`, `Desolvation Map`, and `Bioisostere Map`, each generating a high-resolution `.png` plus companion offline `.html` data table linked from `<name>_PandaMap_Viewer.html`.
+- **15-figure interpretation guide across all 8 PDF manuals:** Expanded §5.3 with a 15-row guide covering every PandaMap diagram (with honest empirical/heuristic caveats) and 11 new real example plates (`Fig. 4a–4d` and `Fig. 5a–5k`, clickable table links, preserving `Fig. 6–17` numbering). Updated §2.2 bundle sizes (`~375 MB` / `~274 MB` / `~873 MB`) and remaining `4.17.5` rule references.
+
+### Bug Fixes & Verification
+- Synced barcode widget states on `.ini` config load (`_sync_all_tabs`), validated `barcode_top_n` and `barcode_top_n_residues >= 1`, added missing `"Volume"` / `"Flexibility"` keys across all 8 locales, adjusted no-reference barcode subtitles, and fixed French colon spacing (`Moteur de base :` / `Résidus de la Poche :`).
+- **Installer (`Scora_v1.2.0_Setup.exe`, `273.5 MB`)** and **Portable (`Scora_v1.2.0_Portable.exe`, `374.7 MB`)**, both verified with PE checksums/timestamps (`Scora.exe` and `Portable.exe` `verify=True`), zero `plyfile`/`pycasta`/`msms` leftovers, 8/8 JSON & PDF SHA-256 parity inside `dist/Scora/_internal/locales/`, bundled `fpocket.exe` (`rc=0`, 21 pockets on `2H44`) and `pandamap-engine.exe` (`rc=0`), and clean GUI launch/exit smoke tests.
+- Verified with `354/354` unit tests passing, `check_locales.py` (`0` errors, `1,044` strings × `8` languages), and a `9/9` real-complex validation matrix (`2H44`, `8HDH`, `6OB6`, `1HVR`, `1AZM`, `3NXU`, `1CX2`, `2W26`).
+
 ## v1.1.0 (December 2026)
 
 Major cavity-analysis upgrade replacing `PyCasta` with a statically linked Windows build of **`fpocket 4.2.5`** (MIT + Qhull), reducing unpacked bundle size by ~52 MB (~851 MB total) while adding spatial pose–pocket metrics, configurable Hotspots palettes, Best Poses selectors, and updated multilingual manuals.
