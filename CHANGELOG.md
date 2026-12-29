@@ -2,6 +2,15 @@
 
 All notable updates to **Scora** are documented here.
 
+## v1.2.1 (December 2026)
+
+Minor patch release adding a customizable ranking-metric selector for **`PandaMap` offline diagram `Ref + Top N` selection**, matching the flexibility already available in `ProLIF` Barcode, Clustering, and PyMOL exports.
+
+### Added & Improved
+- **`PandaMap` `Top N Criterion` selector:** Added `top_n_criterion` in `PandaMapVisualOptions` (default `'Score Ponderado Final'`, auto-persisted in `.ini`) and a **`Top N Criterion:`** dropdown under `Scope:` / `Top N:` on the *Report & Export* tab exposing all `44` metrics in `constants.ALL_AVAILABLE_METRICS` (enabled only when diagrams are active and `Scope = Ref + Top N`, synced automatically on `.ini` load).
+- **Refactored `select_pandamap_poses(...)`:** Respects automatic `Dock Score` direction (higher for GOLD, lower for AutoDock/Vina/Carsidock etc.), dynamic `PFE (Ligand Pocket Rank X) (%)` (target `55%`), `Total Hotspot Frequency` (from `hotspot_master`), deterministic tie-breaking, warning fallback for invalid criteria, and log reporting of the active criterion.
+- **8 refreshed PDF manuals (`34–41` pages) & locales:** Updated version markers to `v1.2.1`, documented the `Top N Criterion` selector in all 8 languages (`1,046` strings × `8` locales, `0` errors in `check_locales.py`), and verified `355/355` unit tests, PE checksums/timestamps (`verify=True`), bundle SHA-256 parity, `fpocket.exe` (`rc=0`), `pandamap-engine.exe` (`rc=0`), and clean GUI launch/exit smoke tests.
+
 ## v1.2.0 (December 2026)
 
 Feature and visualization upgrade introducing pocket lining residues, configurable consensus base-engine selection, official `ProLIF` interaction barcode plots with Top N / palette controls, **`PandaMap 4.17.5`** (with 5 new offline diagrams), and expanded 34–41 page multilingual PDF manuals featuring a 15-figure interpretation guide.
