@@ -2,6 +2,26 @@
 
 All notable updates to **Scora** are documented here.
 
+## v1.3.0 (December 2026)
+
+Major visualization expansion, independent code/academic auditing, and stress-tested hardening adding **27 new `PandaMap 4.17.5` post-docking visualizations** (`42` total selectable outputs), resolving a raw-mode `RingInfo` bug caught across `167` real ligands, and polishing all **8 multilingual PDF manuals (`44–50` pages, `49` cited references)**.
+
+### Added (`PandaMap 4.17.5` Groups 3 & 4 — 42 Total Outputs)
+- **Group 3 (7 new outputs — pocket stratigraphy, animated GIFs & 3D Cinema):** `3D Pocket Stratigraphy` (PNG + interactive HTML), `Stratigraphy Layers Animation` (offline GIF), `Azimuthal Peel-Back Dome` (PNG), `Peel-Back Dome Animation` (offline GIF), `X-Ray / Z Tomography` (PNG + interactive HTML), `Z-Scan Tomography Animation` (offline GIF), and `Interactive Three.js 3D Cinema` (online HTML opened safely in a new tab, preserving the offline viewer CSP).
+- **Group 4 (20 new offline outputs):** `360° Pocket Origami`, `Pocket Cartesian Lattice`, `3-View Orthographic Atlas`, `360° Mollweide Projection`, `Chord / Circos Diagram`, `Cooperative Cliques`, `Secondary Structure Wiring`, `Escape Tunnel / Bottleneck`, `Mechanical Forces & Torque`, `Covalent Audit / Bürgi–Dunitz`, `Biophysical SAR Spectrum`, `ΔΔE & Steric Delta vs. Ref.`, `Ligand Contour Map`, `2D Pharmacophore Map`, `Bubble Contact Matrix`, `Sequence Track`, `Sankey Contact Flow`, `Geometry Check`, `Full Graphical Report`, and global `Campaign SAR Landscape` (sorted to top of `_PandaMap_Viewer.html`).
+- **Clean output naming:** Complex PDB stems carry `<ligand>_p<pose>` (guarded against Windows reserved names and `..`) so `report_figure` and all outputs never show `tmp*` names.
+
+### Fixed & Hardened (Stress Matrix + Independent Code Audit)
+- **Raw-mode `ref_fp` `RingInfo` bug (`pipeline_setup.py`):** Fixed `RingInfo not initialized` during 2D Morgan fingerprint generation on `8HDH` (`CANAcocristalizada`) under `Raw Mode` (`preserve_protonation=True`).
+- **Lightweight `campaign_sar` extraction (`pandamap_adapter.py`):** Eliminated keeping up to 24 full `HybridProtLigMapper` objects and temp PDB directories in RAM/disk simultaneously; added chain-qualified multichain labels, GOLD/lower-is-better polarity guard, ASCII PNG title (prevents CJK tofu), and `<2` / `>24` pose warnings.
+- **Stale-output cleanup & cancellation:** Unlinks previous PNG/HTML/GIF files before each render, checks `draw_campaign_sar` return value, checks `cancel_event` before every renderer, passes `include_multipose=False` to `write_cinema_html`, and logs explicit `INFO`/`WARNING` messages for skipped prerequisites (ProLIF barcode without ProLIF, `metallo_map` without metals, `difference_diagram`/`diff_energy` without reference).
+- **UI & HTML polish:** Removed dead `.camp-btn` CSS from the ProLIF viewer, enforced `Object.hasOwn(files, currentMode)` in the PandaMap viewer, and balanced `report_export_tab.py` checkbox grid columns to full width.
+- **Portuguese terminology polish:** Standardized `Tensão Torsional` (with parenthetical note `tensão torcional`) and replaced `explode o bolso` / `explodida` wording with `divide o bolso` / `em camadas` / `separação das camadas`.
+
+### Documentation & Verification
+- **Independent medicinal chemistry review across all 8 PDF manuals (`44–50` pages):** Synced 21 verified scientific, chemical, statistical, and bibliographic improvements (including `ChemPLP/PLP`, linear angle scoring note, exact `constants.py` H-bond/metal/amidines/`F⁻` rules, `Status ADMET` 2D-only warning, `LE_dock` caveat, Morgan `radius=2, 1,024 bits`, `rdFreeSASA` `1.4 Å` probe with explicit Hs, pseudoreplication warnings, `Mecozzi & Rebek (1998)` capsule origin, inorganic `SO₄²⁻` & `ATP`, exact `pymol_writer.py` colors with `CYM` in `marine`, `Edelsbrunner & Mücke (1994)`, `Liang et al. (1998)`, `Kyte & Doolittle (1982)`, `Eisenberg et al. (1984)`, and alphabetical `Segall` before `Shrake & Rupley`), plus 26 new optimized PandaMap example plates (`41/41` images referenced, `0` bold tags, `0` em-dashes).
+- **Verified:** `358/358` unit tests passing, `check_locales.py` (`0` errors, `1,121` strings × `8` locales), 5-scenario real stress matrix across all **3 test complexes and all 167 ligands** (`2H44` = 121, `8HDH` = 27, `6OB6` = 19; `0` exceptions, `0` Excel formula errors, `0` `tmp*` leaks, `0` leftover `scora_pm_*` dirs), PE checksums/timestamps (`verify=True`), `8/8` JSON & PDF SHA-256 parity in `_internal/locales/`, bundled `fpocket.exe` (`rc=0`, 21 pockets on `2H44`), `pandamap-engine.exe` (`rc=0`), and clean GUI launch/exit smoke tests for both `Scora.exe` and `Scora_v1.3.0_Portable.exe`.
+
 ## v1.2.1 (December 2026)
 
 Minor patch release adding a customizable ranking-metric selector for **`PandaMap` offline diagram `Ref + Top N` selection**, matching the flexibility already available in `ProLIF` Barcode, Clustering, and PyMOL exports.
