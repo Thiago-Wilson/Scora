@@ -8,8 +8,8 @@
 
 Automated post-docking analysis, multi-engine protein–ligand interaction profiling, medicinal chemistry descriptors, SAR exploration, and publication-ready reporting for Windows.
 
-[![Release](https://img.shields.io/badge/release-v1.3.0-1e4e79?style=for-the-badge)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.3.0)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.3.0)
+[![Release](https://img.shields.io/badge/release-v1.3.1-1e4e79?style=for-the-badge)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.3.1)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Thiago-Wilson/Scora/releases/tag/v1.3.1)
 [![Languages](https://img.shields.io/badge/languages-8%20(PT%20%7C%20EN%20%7C%20ES%20%7C%20FR%20%7C%20DE%20%7C%20IT%20%7C%20JA%20%7C%20ZH)-0f766e?style=for-the-badge)](#languages--user-manuals-pdf)
 [![License](https://img.shields.io/badge/license-Freeware%20(All%20Rights%20Reserved)-1e4e79?style=for-the-badge)](LICENSE)
 [![Donate](https://img.shields.io/badge/support-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=DEJQPDZNZVGCC)
@@ -39,9 +39,9 @@ Choose between the **Windows Installer** (recommended) and the **Portable** sing
 
 | Package | File | Size | Best for |
 | :--- | :--- | :---: | :--- |
-| **Installer (Recommended)** | [**Scora_v1.3.0_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Setup.exe) | `299.9 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
-| **Portable (One-File)** | [**Scora_v1.3.0_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Portable.exe) | `401.4 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60+ s startup time). |
-| **Checksums** | [**SHA256SUMS.txt**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/SHA256SUMS.txt) | `< 1 KB` | Integrity verification for both executables and all 8 PDF manuals. |
+| **Installer (Recommended)** | [**Scora_v1.3.1_Setup.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Setup.exe) | `299.2 MB` | Daily use. Starts in seconds, installs without administrator rights by default (per-user), and creates Start Menu / Desktop shortcuts. |
+| **Portable (One-File)** | [**Scora_v1.3.1_Portable.exe**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Portable.exe) | `400.7 MB` | USB drives or locked-down workstations where you prefer not to install. Unpacks on launch (~30–60+ s startup time). |
+| **Checksums** | [**SHA256SUMS.txt**](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/SHA256SUMS.txt) | `< 1 KB` | Integrity verification for both executables and all 8 PDF manuals. |
 
 > **Windows SmartScreen notice:** Because Scora is a free academic tool without a paid code-signing certificate, Windows may display *"Windows protected your PC"* on first run. Click **More info → Run anyway**. No system security setting needs to be disabled.
 
@@ -174,14 +174,14 @@ All **8 languages** are built into the same executable (switch anytime in **Sett
 
 | Language | Code | Direct PDF Manual | Pages | Size |
 | :--- | :---: | :--- | :---: | :---: |
-| **Português (Brasil)** | `pt_BR` | [Scora_v1.3.0_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_pt_BR.pdf) | `49` | `12.15 MB` |
-| **English** | `en` | [Scora_v1.3.0_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_en.pdf) | `48` | `12.14 MB` |
-| **Español** | `es` | [Scora_v1.3.0_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_es.pdf) | `49` | `12.17 MB` |
-| **Français** | `fr` | [Scora_v1.3.0_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_fr.pdf) | `49` | `12.17 MB` |
-| **Deutsch** | `de` | [Scora_v1.3.0_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_de.pdf) | `50` | `12.18 MB` |
-| **Italiano** | `it` | [Scora_v1.3.0_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_it.pdf) | `49` | `12.16 MB` |
-| **日本語 (Japanese)** | `ja` | [Scora_v1.3.0_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_ja.pdf) | `44` | `12.65 MB` |
-| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.3.0_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Manual_zh_CN.pdf) | `44` | `12.72 MB` |
+| **Português (Brasil)** | `pt_BR` | [Scora_v1.3.1_Manual_pt_BR.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_pt_BR.pdf) | `49` | `12.05 MB` |
+| **English** | `en` | [Scora_v1.3.1_Manual_en.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_en.pdf) | `48` | `12.04 MB` |
+| **Español** | `es` | [Scora_v1.3.1_Manual_es.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_es.pdf) | `49` | `12.07 MB` |
+| **Français** | `fr` | [Scora_v1.3.1_Manual_fr.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_fr.pdf) | `49` | `12.07 MB` |
+| **Deutsch** | `de` | [Scora_v1.3.1_Manual_de.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_de.pdf) | `50` | `12.08 MB` |
+| **Italiano** | `it` | [Scora_v1.3.1_Manual_it.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_it.pdf) | `49` | `12.06 MB` |
+| **日本語 (Japanese)** | `ja` | [Scora_v1.3.1_Manual_ja.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_ja.pdf) | `44` | `12.55 MB` |
+| **简体中文 (Chinese)** | `zh_CN` | [Scora_v1.3.1_Manual_zh_CN.pdf](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Manual_zh_CN.pdf) | `44` | `12.62 MB` |
 
 <sub>*Note: translated manuals keep the original Portuguese screenshots and figures, while all text, equations, captions, and links are translated. Chart generation automatically selects installed CJK fonts on Windows for Japanese and Chinese.*</sub>
 
@@ -189,7 +189,7 @@ All **8 languages** are built into the same executable (switch anytime in **Sett
 
 ## Quick Start
 
-1. **Download** [`Scora_v1.3.0_Setup.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Setup.exe) (recommended) or [`Scora_v1.3.0_Portable.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.0/Scora_v1.3.0_Portable.exe).
+1. **Download** [`Scora_v1.3.1_Setup.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Setup.exe) (recommended) or [`Scora_v1.3.1_Portable.exe`](https://github.com/Thiago-Wilson/Scora/releases/download/v1.3.1/Scora_v1.3.1_Portable.exe).
 2. **Launch Scora** (for the installer, finish the wizard and use the Start Menu / Desktop shortcut).
 3. **Select your inputs** on the *Main Analysis* tab:
    - **Ligands Folder** (`.sdf` / `.mol2` docking outputs)
@@ -201,9 +201,9 @@ All **8 languages** are built into the same executable (switch anytime in **Sett
 
 ---
 
-## What's New in v1.3.0
+## What's New in v1.3.1
 
-See [CHANGELOG.md](CHANGELOG.md) for full details — `v1.3.0` adds **27 new `PandaMap 4.17.5` post-docking outputs** (42 total: stratigraphy/peel-back/X-ray + 3 animated GIFs, 3D Cinema, origami, lattice, atlas, Mollweide, chord, cliques, wiring, escape tunnel, forces/torque, covalent/Bürgi–Dunitz, SAR spectrum, ΔΔE, contour, pharmacophore, bubble matrix, sequence track, Sankey flow, geometry check, graphical report, and campaign SAR), fixes a raw-mode `RingInfo` bug found across `167` real ligands, applies full code-audit hardening, and upgrades all **8 PDF manuals** (`44–50` pages, `49` references) after an independent medicinal chemistry review.
+See [CHANGELOG.md](CHANGELOG.md) for full details — `v1.3.1` adds a user toggle to **include/exclude `REF` in MPO `μ`/`σ`** (**unchecked by default**, matching Strategic Index), clarifies the renamed PandaMap and `box plot` scope labels across all 8 languages, replaces `G3b`/`G3d`/`G3f` static frames in all 8 PDF manuals with **3-frame animation strips**, and syncs §2.2 bundle sizes (`~402 / ~300 / ~902 MB`).
 
 ---
 
@@ -232,7 +232,7 @@ Bundled open-source libraries are credited under their respective licenses in [T
 If you use Scora in your research, please cite the software repository (and the accompanying manuscript once published):
 
 ```text
-Costa, T. W. R. (2026). Scora: Structural Characterization of Receptor-Ligand Assemblies (v1.3.0).
+Costa, T. W. R. (2026). Scora: Structural Characterization of Receptor-Ligand Assemblies (v1.3.1).
 https://github.com/Thiago-Wilson/Scora
 ```
 

@@ -2,6 +2,16 @@
 
 All notable updates to **Scora** are documented here.
 
+## v1.3.1 (December 2026)
+
+Polish patch adding user control over reference-ligand inclusion in **MPO**, clarifying GUI labels flagged by the academic review, replacing single static animation frames in all 8 manuals with **3-frame sequence strips**, and syncing §2.2 bundle sizes.
+
+### Added & Improved
+- **MPO reference-ligand toggle (`gui_state.py`, `gui_components/mpo_tab.py`, `report_writers/advanced_sheets.py`):** Added checkbox *Include reference ligand in μ and σ calculation (MPO)* (**unchecked by default**, matching Strategic Index: excludes `REF` from `μ`/`σ` and displays `REF` projected on row 1). Checking it restores full-pool `μ`/`σ` scaling; the Excel disclaimer updates automatically in both modes.
+- **Clearer GUI & viewer labels across all 8 locales (`1,122` strings each):** Renamed *Cooperative Cliques* → *Contact Cliques / Clusters* (`Agrupamentos (Cliques) de Contatos`), *Secondary Structure Wiring* → *Secondary Structure Network* (`Rede de Estrutura Secundária`), and clarified the Custom Charts scope label to *All Ligands (best pose; all poses in box plot)*.
+- **8 refreshed PDF manuals (`44–50` pages, `12.04–12.62 MB`):** Replaced the `G3b`/`G3d`/`G3f` static middle frames with wide horizontal **3-frame animation strips** (`0% → ~50% → 100%` for Stratigraphy and Peel-Back; `Floor → Core → Roof` for X-Ray Z-scan), synced the MPO toggle and renamed labels, and updated §2.2 bundle sizes (`~402 MB` / `~300 MB` / `~902 MB`).
+- **Verified:** `358/358` unit tests passing (including new `include_ref_in_mpo=False` vs `True` regression test), `check_locales.py` (`0` errors, `1,122` strings × `8` locales, `817/817` literal keys), PE checksums (`verify=True`), `8/8` JSON & PDF SHA-256 parity in `_internal/locales/`, bundled `fpocket.exe` (`rc=0`, 21 pockets on `2H44`), `pandamap-engine.exe` (`rc=0`), and clean GUI launch/exit smoke tests.
+
 ## v1.3.0 (December 2026)
 
 Major visualization expansion, independent code/academic auditing, and stress-tested hardening adding **27 new `PandaMap 4.17.5` post-docking visualizations** (`42` total selectable outputs), resolving a raw-mode `RingInfo` bug caught across `167` real ligands, and polishing all **8 multilingual PDF manuals (`44–50` pages, `49` cited references)**.
