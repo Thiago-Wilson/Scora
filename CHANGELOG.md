@@ -2,6 +2,21 @@
 
 All notable updates to **Scora** are documented here.
 
+## v1.3.2 (December 2026)
+
+Maintenance, accuracy, and visualization upgrade bundling **`PandaMap 4.18.0`**, standalone sub-panel exports for **Publication Plate (`A`–`D`)** and **Full Graphical Report (`A`–`E`)**, end-to-end **Base Engine** propagation across every Excel sheet, and **8 fully audited multilingual PDF manuals**.
+
+### Added & Upgraded
+- **`PandaMap 4.17.5 → 4.18.0` (MIT, zero new dependencies):** Realistic solvent-accessibility calculation now ignores explicit hydrogens (PR #31) for more consistent solvent halos on protonated docked complexes, and adds `save_panels=True`.
+- **Standalone sub-panel exports (`pandamap_adapter.py`, `html_report_writer.py`):** Enabling *Publication Plate* or *Full Graphical Report* now also writes `<stem>_plate_panel_a..d.png` / `<stem>_report_panel_a..e.png` with ligand name and pose, exposed via `(A)`–`(D)` and `(A)`–`(E)` buttons in the offline `_PandaMap_Viewer.html` (guarded by explicit-parameter `inspect.signature` check).
+
+### Fixed & Hardened (Independent Code & MedChem Audits)
+- **Base Engine propagation (`excel_report_writer.py`, `report_writers/main_sheets.py`):** Fixed a silent fallback where `Best Poses`, `SAR`, `Physchem`, `MPO`, `Dashboard`, and custom charts always used the first active engine (`RDKit`) even when another base engine (e.g., `PandaMap`) was chosen for `Strategic Index`.
+- **Atomic partial-failure cleanup & Windows filename safety (`pandamap_adapter.py`):** Mid-panel exceptions clean up the composite PNG and all sub-panels; `_safe_pose_stem()` now guards Windows reserved stems (`CON.`, `NUL.`, `COM1.`…); `PANDAMAP_NO_UPDATE_CHECK=1` moved to module scope.
+- **`fpocket` stale cleanup & MPO disclaimer (`fpocket_adapter.py`, `report_writers/advanced_sheets.py`, all 8 `locales/*.json`):** Explicit `Rank == 1` selection and stale PyMOL pocket cleanup even when no pocket matches; dynamic MPO ref-only fallback disclaimer properly localized inside `"strings"` across all 8 languages; clearer `N=5` fallback log for invalid `Top N`.
+- **8 refreshed PDF manuals (`44–50` pages, `12.04–12.62 MB`):** Fixed §3.1 `PFE` default description (enabled by default alongside `OVL (%)` and pocket coverage `%`), synced `PandaMap 4.18.0` + sub-panels + PR #31 + `fig_pipeline_architecture.png`, standardized `v1.3.1` historical MPO default notes across all 8 languages, and resolved every grammar, escaping, ordering (`Le Guilloux` before `Leach`), and cross-manual parity finding.
+- **Verified:** `363/363` unit tests `OK`, live checkbox & feature E2E verification passing (`include_ref_in_mpo`, `base_engine=PandaMap`, `18` sub-panels, `0` formula errors), `check_locales.py` (`0` errors, `1,123` strings × `8` locales, `817/817` literal keys), PE checksums (`verify=True`), `8/8` JSON & PDF SHA-256 parity in `_internal/locales/`, bundled `fpocket.exe` (`rc=0`, 21 pockets on `2H44`), `pandamap-engine.exe` (`rc=0`), and clean GUI launch/exit for both `Scora.exe` and `Scora_v1.3.2_Portable.exe`.
+
 ## v1.3.1 (December 2026)
 
 Polish patch adding user control over reference-ligand inclusion in **MPO**, clarifying GUI labels flagged by the academic review, replacing single static animation frames in all 8 manuals with **3-frame sequence strips**, and syncing §2.2 bundle sizes.
